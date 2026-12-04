@@ -181,14 +181,12 @@ Booted into Windows? Fedora Pad works there too: keyboard (with فا Persian), t
 Not on Windows: turning the laptop keyboard off, "Same picture" mode, the GNOME tools (macOS look, Fedora Plus, Tailscale scripts) and now-playing titles (the media buttons still work).
 If spacedesk is set to *USB cable* mode it brings its own adb, which can fight with Fedora Pad's; use spacedesk over Wi-Fi.
 
-## 🖥️ AI Workspace: your own Linux (optional)
-**AI Workspace** is Fedora with Claude at the centre. It works like ChromeOS:
-- It updates itself every night and can go back to the previous version in one step.
-- **Ask Claude** (Ctrl+Alt+Space) controls the laptop: opens apps, changes settings, sorts files. It asks before each change.
-- Fedora Pad, the Persian keyboard, Vazirmatn and the macOS look are already inside. Windows stays (**Restart to Windows**).
+## 🖥️ AI Workspace for Windows (optional)
+**AI Workspace** turns Windows into a Claude-first PC, with Fedora Pad included:
+- **Ask Claude** (Ctrl+Alt+A) controls the PC: opens apps, changes settings, sorts files. It asks before each change.
+- The Claude app, the Persian keyboard and Vazirmatn. It updates itself every day, and Undo removes it.
 
-It has its own repo: **[aliihjt/ai-workspace](https://github.com/aliihjt/ai-workspace)** (install guide in its README).
-It takes Fedora Pad from this repo's `main`, so Fedora Pad updates reach it every night.
+Its own repo: **[aliihjt/ai-workspace](https://github.com/aliihjt/ai-workspace)**. Download `AI-Workspace.zip`, unzip it and double-click `Setup.bat` (steps in its README).
 
 ## 🧰 Fedora extras (optional)
 | Script | What it does |

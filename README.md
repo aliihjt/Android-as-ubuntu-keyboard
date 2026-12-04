@@ -187,7 +187,8 @@ If spacedesk is set to *USB cable* mode it brings its own adb, which can fight w
 - **Ask Claude** (Ctrl+Alt+Space) controls the laptop: opens apps, changes settings, sorts files. It asks before each change.
 - Fedora Pad, the Persian keyboard, Vazirmatn and the macOS look are already inside. Windows stays (**Restart to Windows**).
 
-GitHub builds it from [`os/`](os). Install guide: **[os/README.md](os/README.md)**.
+It has its own repo: **[aliihjt/ai-workspace](https://github.com/aliihjt/ai-workspace)** (install guide in its README).
+It takes Fedora Pad from this repo's `main`, so Fedora Pad updates reach it every night.
 
 ## 🧰 Fedora extras (optional)
 | Script | What it does |

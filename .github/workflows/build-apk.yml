@@ -123,6 +123,7 @@ jobs:
       - name: Check scripts
         run: |
           for f in host/*.sh; do bash -n "$f"; done
+          for f in os/files/usr/bin/ai-workspace os/files/usr/libexec/ai-workspace/*; do bash -n "$f"; done
           python3 -m py_compile host/*.py windows/*.py
           pip install --quiet ruff
           ruff check .

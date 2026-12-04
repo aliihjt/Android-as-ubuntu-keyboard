@@ -6,28 +6,32 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 CONF="$HOME/.config/tabletdesk"
 mkdir -p "$CONF"
 
-echo "==> Installing packages"
-if command -v dnf >/dev/null; then
-  # android-tools = adb (+ udev rules), x11vnc only used on Xorg sessions
-  sudo dnf install -y android-tools python3-evdev openssl gnome-remote-desktop brightnessctl wl-clipboard playerctl \
-    xprop xrandr x11vnc pipewire-gstreamer gstreamer1-plugins-good python3-gobject || sudo dnf install -y android-tools python3-evdev openssl gnome-remote-desktop
-elif command -v apt-get >/dev/null; then
-  sudo apt-get update
-  sudo apt-get install -y adb python3-evdev openssl gnome-remote-desktop \
-    x11vnc x11-utils x11-xserver-utils
-else
-  echo "Unsupported distro: install adb, python3-evdev, openssl, gnome-remote-desktop yourself." >&2
-fi
+# AI Workspace (os/) has the packages, the /dev/uinput rule and the input group in its
+# system image, so only the per-user steps below run there (no password needed).
+if [ ! -e /usr/share/ai-workspace/image-info ]; then
+  echo "==> Installing packages"
+  if command -v dnf >/dev/null; then
+    # android-tools = adb (+ udev rules), x11vnc only used on Xorg sessions
+    sudo dnf install -y android-tools python3-evdev openssl gnome-remote-desktop brightnessctl wl-clipboard playerctl \
+      xprop xrandr x11vnc pipewire-gstreamer gstreamer1-plugins-good python3-gobject || sudo dnf install -y android-tools python3-evdev openssl gnome-remote-desktop
+  elif command -v apt-get >/dev/null; then
+    sudo apt-get update
+    sudo apt-get install -y adb python3-evdev openssl gnome-remote-desktop \
+      x11vnc x11-utils x11-xserver-utils
+  else
+    echo "Unsupported distro: install adb, python3-evdev, openssl, gnome-remote-desktop yourself." >&2
+  fi
 
-echo "==> Allowing your user to create virtual input devices (/dev/uinput)"
-echo 'KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' |
-  sudo tee /etc/udev/rules.d/60-tabletdesk-uinput.rules >/dev/null
-echo uinput | sudo tee /etc/modules-load.d/tabletdesk-uinput.conf >/dev/null
-sudo modprobe uinput
-sudo udevadm control --reload-rules
-sudo udevadm trigger --name-match=uinput || true
-sudo usermod -aG input "$USER"
-getent group plugdev >/dev/null && sudo usermod -aG plugdev "$USER"
+  echo "==> Allowing your user to create virtual input devices (/dev/uinput)"
+  echo 'KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' |
+    sudo tee /etc/udev/rules.d/60-tabletdesk-uinput.rules >/dev/null
+  echo uinput | sudo tee /etc/modules-load.d/tabletdesk-uinput.conf >/dev/null
+  sudo modprobe uinput
+  sudo udevadm control --reload-rules
+  sudo udevadm trigger --name-match=uinput || true
+  sudo usermod -aG input "$USER"
+  getent group plugdev >/dev/null && sudo usermod -aG plugdev "$USER"
+fi
 
 if command -v grdctl >/dev/null; then
   echo "==> Configuring GNOME Remote Desktop (RDP) for the tablet screen"

@@ -23,6 +23,8 @@ GENIE=compiz-alike-magic-lamp-effect@hermes83.github.com
 CORNERS=rounded-window-corners@fxgn
 TILE=tiling-assistant@leleat-on-github
 SHELL_VER=$(gnome-shell --version 2>/dev/null | grep -oE '[0-9]+' | head -1)
+# AI Workspace (os/) already has these packages in the system image, and dnf can't add any there
+pkgs() { [ -e /usr/share/ai-workspace/image-info ] || sudo dnf install -y "$@"; }
 
 # settings of an extension installed by dnf live next to the extension
 ext_set() {  # ext_set <uuid> <schema> <key> <value>
@@ -92,7 +94,7 @@ if [ "${1:-}" = "--undo" ]; then
 fi
 
 echo "==> Installing the Dock, blur, theme support, status icons, Quick Look, Tweaks"
-sudo dnf install -y gnome-shell-extension-dash-to-dock gnome-shell-extension-blur-my-shell \
+pkgs gnome-shell-extension-dash-to-dock gnome-shell-extension-blur-my-shell \
   gnome-shell-extension-user-theme gnome-shell-extension-appindicator sushi gnome-tweaks git
 
 echo "==> Dock at the bottom, like macOS"
@@ -155,7 +157,7 @@ fi
 rm -rf "$tmp"
 
 echo "==> Inter font, the closest free font to Apple's San Francisco"
-sudo dnf install -y rsms-inter-vf-fonts 2>/dev/null || sudo dnf install -y rsms-inter-fonts 2>/dev/null || true
+pkgs rsms-inter-vf-fonts 2>/dev/null || pkgs rsms-inter-fonts 2>/dev/null || true
 font=$(fc-list : family | tr ',' '\n' | grep -xE 'Inter( Variable)?' | sort -u | head -1)
 if [ -n "$font" ]; then
   gsettings set $I font-name "$font 11"
